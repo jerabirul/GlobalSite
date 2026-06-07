@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ООО «Глобал» | Винтовые сваи в Уфе</title>
+    <meta name="description" content="Производство винтовых свай, монтаж фундамента, металлоконструкции, лазерная резка. Доставка по Уфе и РБ.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #fff; color: #1a2a3a; line-height: 1.5; }
+        :root { --primary: #1e5f8e; --primary-dark: #144a6e; --secondary: #ff6b35; --dark: #1e2a3a; --gray: #f8f9fa; --gray-dark: #e9ecef; --text-muted: #6c757d; }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+        #preloader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #fff; display: flex; align-items: center; justify-content: center; z-index: 9999; }
+        .loader { width: 50px; height: 50px; border: 3px solid var(--gray-dark); border-top-color: var(--primary); border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .header { position: fixed; top: 0; left: 0; width: 100%; background: rgba(255,255,255,0.98); backdrop-filter: blur(10px); z-index: 1000; border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; flex-wrap: wrap; gap: 20px; }
+        .logo a { font-size: 24px; font-weight: 800; text-decoration: none; color: var(--dark); }
+        .logo span { color: var(--primary); }
+        .nav-menu { display: flex; list-style: none; gap: 32px; }
+        .nav-menu a { color: var(--dark); text-decoration: none; font-weight: 500; cursor: pointer; }
+        .nav-menu a:hover, .nav-menu a.active { color: var(--primary); }
+        .burger { display: none; background: none; border: none; cursor: pointer; }
+        .burger span { display: block; width: 25px; height: 2px; background: var(--dark); margin: 5px 0; }
+        .header-actions { display: flex; align-items: center; gap: 20px; }
+        .phone-link { color: var(--primary); text-decoration: none; font-weight: 700; }
+        .btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 28px; border-radius: 12px; font-weight: 600; cursor: pointer; border: none; font-size: 15px; transition: all 0.3s; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+        .btn-outline:hover { background: var(--primary); color: white; }
+        .btn-small { padding: 8px 16px; font-size: 13px; }
+        section { padding: 80px 0; }
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-badge { display: inline-block; background: rgba(30,95,142,0.1); color: var(--primary); padding: 6px 16px; border-radius: 50px; font-size: 13px; font-weight: 600; margin-bottom: 16px; }
+        .section-header h2 { font-size: 38px; font-weight: 700; margin-bottom: 16px; }
+        .hero { min-height: 100vh; display: flex; align-items: center; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding-top: 80px; }
+        .hero h1 { font-size: 54px; line-height: 1.2; margin-bottom: 24px; font-weight: 800; }
+        .hero h1 span { color: var(--primary); }
+        .hero-stats { display: flex; gap: 40px; margin-top: 40px; }
+        .stat span { font-size: 32px; font-weight: 800; color: var(--primary); display: block; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; }
+        .product-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: 0.3s; }
+        .product-card:hover { transform: translateY(-5px); }
+        .product-img { height: 150px; background: var(--gray-dark); display: flex; align-items: center; justify-content: center; font-size: 48px; }
+        .product-info { padding: 24px; }
+        .product-price { font-size: 22px; font-weight: 700; color: var(--primary); margin: 10px 0; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .service-card { text-align: center; padding: 30px; background: var(--gray); border-radius: 20px; }
+        .service-icon { font-size: 48px; color: var(--primary); margin-bottom: 20px; }
+        .admin-table { width: 100%; border-collapse: collapse; background: white; border-radius: 16px; overflow: hidden; margin: 20px 0; }
+        .admin-table th, .admin-table td { padding: 12px; text-align: left; border-bottom: 1px solid var(--gray-dark); }
+        .delete-btn, .edit-btn { padding: 5px 12px; border-radius: 8px; cursor: pointer; border: none; margin: 0 5px; }
+        .delete-btn { background: #dc2626; color: white; }
+        .edit-btn { background: var(--primary); color: white; }
+        .form-group { margin-bottom: 20px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; border: 1px solid var(--gray-dark); border-radius: 12px; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; align-items: center; justify-content: center; }
+        .modal.active { display: flex; }
+        .modal-content { background: white; max-width: 500px; width: 90%; border-radius: 24px; padding: 30px; position: relative; max-height: 90vh; overflow-y: auto; }
+        .modal-close { position: absolute; top: 15px; right: 20px; font-size: 28px; cursor: pointer; }
+        .page { display: none; }
+        .page.active { display: block; }
+        .footer { background: var(--dark); color: white; padding: 50px 0 20px; margin-top: 60px; }
+        .footer-inner { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 30px; }
+        .footer-col h4 { margin-bottom: 20px; color: var(--secondary); }
+        .footer-col a { color: #aaa; text-decoration: none; }
+        @media (max-width: 768px) {
+            .burger { display: block; }
+            .nav { position: fixed; top: 70px; left: -100%; width: 100%; background: white; transition: 0.3s; padding: 20px; }
+            .nav.active { left: 0; }
+            .nav-menu { flex-direction: column; gap: 15px; }
+            .hero h1 { font-size: 36px; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="preloader"><div class="loader"></div></div>
+
+<header class="header">
+    <div class="container">
+        <div class="header-inner">
+            <div class="logo"><a href="#" data-page="home">ООО «<span>Глобал</span>»</a></div>
+            <button class="burger" id="burgerBtn"><span></span><span></span><span></span></button>
+            <nav class="nav" id="nav">
+                <ul class="nav-menu">
+                    <li><a href="#" data-page="home">Главная</a></li>
+                    <li><a href="#" data-page="screwpiles">Винтовые сваи</a></li>
+                    <li><a href="#" data-page="blog">Блог</a></li>
+                    <li><a href="#" data-page="admin">Админ</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="tel:+73472981234" class="phone-link"><i class="fas fa-phone-alt"></i> +7 (347) 298-12-34</a>
+                <button class="btn btn-primary" id="headerCalcBtn">Заказать расчёт</button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- ГЛАВНАЯ -->
+<div id="homePage" class="page active">
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">Производство в Уфе</div>
+                <h1>Винтовые сваи и металлоконструкции <span>под ключ</span></h1>
+                <p>Собственное производство, монтаж фундамента, лазерная резка металла.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" id="heroCalcBtn">Рассчитать стоимость →</button>
+                    <button class="btn btn-outline" data-page="screwpiles">Смотреть каталог</button>
+                </div>
+                <div class="hero-stats"><div class="stat"><span>10+</span> видов свай</div><div class="stat"><span>200+</span> объектов</div><div class="stat"><span>5 лет</span> гарантии</div></div>
+            </div>
+        </div>
+    </section>
+    <section><div class="container"><div class="section-header"><span class="section-badge">Продукция</span><h2>Винтовые сваи</h2></div><div class="products-grid" id="homeProductsGrid"></div></div></section>
+    <section style="background: var(--gray);"><div class="container"><div class="section-header"><span class="section-badge">Услуги</span><h2>Что мы предлагаем</h2></div><div class="services-grid"><div class="service-card"><div class="service-icon"><i class="fas fa-hard-hat"></i></div><h3>Монтаж фундамента</h3><p>Установка на вашем участке</p></div><div class="service-card"><div class="service-icon"><i class="fas fa-industry"></i></div><h3>Металлоконструкции</h3><p>Изготовление по чертежам</p></div><div class="service-card"><div class="service-icon"><i class="fas fa-fire"></i></div><h3>Лазерная резка</h3><p>Точная резка металла</p></div></div></div></section>
+    <section><div class="container"><div class="contact-form" style="background:var(--gray); border-radius:30px; padding:40px"><h3 style="text-align:center; margin-bottom:30px">Оставить заявку</h3><form id="mainForm"><div class="form-group"><input type="text" id="formName" placeholder="Ваше имя *" required></div><div class="form-group"><input type="tel" id="formPhone" placeholder="Телефон *" required></div><div class="form-group"><select id="formService"><option>Винтовые сваи</option><option>Монтаж фундамента</option><option>Металлоконструкции</option></select></div><div class="form-group"><label><input type="checkbox" id="formConsent" required> Согласие на обработку данных</label></div><button type="submit" class="btn btn-primary" id="formSubmitBtn" disabled>Отправить</button></form></div></div></section>
+</div>
+
+<!-- ВИНТОВЫЕ СВАИ (каталог) -->
+<div id="screwpilesPage" class="page">
+    <div class="container" style="padding-top:100px">
+        <div class="section-header"><h1>Винтовые сваи</h1><p>Надёжное основание для вашего строительства</p></div>
+        <div class="products-grid" id="screwpilesGrid"></div>
+    </div>
+</div>
+
+<!-- БЛОГ (с возможностью писать статьи) -->
+<div id="blogPage" class="page">
+    <div class="container" style="padding-top:100px">
+        <div class="section-header"><h1>Блог</h1><p>Новости и статьи компании</p></div>
+        <div style="margin-bottom: 40px; background: var(--gray); padding: 20px; border-radius: 20px;">
+            <h3>➕ Написать новую статью</h3>
+            <form id="addPostForm">
+                <div class="form-group"><input type="text" id="postTitle" placeholder="Заголовок статьи" required></div>
+                <div class="form-group"><textarea id="postContent" rows="5" placeholder="Содержание статьи..." required></textarea></div>
+                <button type="submit" class="btn btn-primary">Опубликовать</button>
+            </form>
+        </div>
+        <div id="blogGrid" class="products-grid"></div>
+    </div>
+</div>
+
+<!-- АДМИН-ПАНЕЛЬ -->
+<div id="adminPage" class="page">
+    <div class="container" style="padding-top:100px">
+        <div class="section-header"><h1>Админ-панель</h1><p>Управление сайтом</p></div>
+        <button id="logoutAdminBtn" class="btn btn-outline" style="margin-bottom:20px">Выйти</button>
+        
+        <h3>➕ Добавить винтовую сваю</h3>
+        <form id="addProductForm" style="background: var(--gray); padding: 20px; border-radius: 20px; margin-bottom: 30px;">
+            <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <input type="text" id="prodName" placeholder="Название (Свая 89×2000)" required>
+                <input type="text" id="prodDiameter" placeholder="Диаметр (89 мм)" required>
+                <input type="text" id="prodLength" placeholder="Длина (2.0 м)" required>
+                <input type="text" id="prodPrice" placeholder="Цена (1 600 ₽)" required>
+                <input type="text" id="prodIcon" placeholder="Иконка (🔩)" value="🔩">
+            </div>
+            <button type="submit" class="btn btn-primary">Добавить сваю</button>
+        </form>
+        
+        <h3>📋 Управление товарами</h3>
+        <table class="admin-table"><thead><tr><th>Название</th><th>Диаметр</th><th>Длина</th><th>Цена</th><th>Действия</th></tr></thead><tbody id="productsTableBody"></tbody></table>
+        
+        <h3>📋 Управление статьями блога</h3>
+        <table class="admin-table"><thead><tr><th>Дата</th><th>Заголовок</th><th>Действия</th></tr></thead><tbody id="blogTableBody"></tbody></table>
+        
+        <h3>📋 Заявки с сайта</h3>
+        <table class="admin-table"><thead><tr><th>Дата</th><th>Имя</th><th>Телефон</th><th>Услуга</th><th>Действия</th></tr></thead><tbody id="requestsTableBody"></tbody></table>
+    </div>
+</div>
+
+<!-- МОДАЛКА РАСЧЁТА -->
+<div id="calcModal" class="modal"><div class="modal-content"><span class="modal-close">&times;</span><h3>Рассчитать стоимость</h3><form id="calcForm"><div class="form-group"><input type="text" id="calcName" placeholder="Имя *" required></div><div class="form-group"><input type="tel" id="calcPhone" placeholder="Телефон *" required></div><div class="form-group"><input type="text" id="calcCount" placeholder="Количество свай"></div><div class="form-group"><label><input type="checkbox" id="calcConsent" required> Согласие на обработку</label></div><button type="submit" class="btn btn-primary" id="calcSubmitBtn" disabled>Получить расчёт</button></form></div></div>
+
+<footer class="footer"><div class="container"><div class="footer-inner"><div class="footer-col"><h4>ООО «Глобал»</h4><p>Производство винтовых свай в Уфе</p></div><div class="footer-col"><h4>Контакты</h4><p>+7 (347) 298-12-34</p><p>info@global-ufa.ru</p></div></div><div class="footer-bottom"><p>© 2024 ООО «Глобал»</p></div></div></footer>
+
+<script>
+    // ДАННЫЕ (хранятся в localStorage)
+    let products = JSON.parse(localStorage.getItem('global_products')) || [
+        { id: 1, name: "Свая 76×1500", diameter: "76 мм", length: "1.5 м", price: "1 200 ₽", icon: "🔩" },
+        { id: 2, name: "Свая 89×2000", diameter: "89 мм", length: "2.0 м", price: "1 600 ₽", icon: "🔩" },
+        { id: 3, name: "Свая 108×2500", diameter: "108 мм", length: "2.5 м", price: "2 200 ₽", icon: "🔩" }
+    ];
+    let blogPosts = JSON.parse(localStorage.getItem('global_blog')) || [
+        { id: 1, title: "Как выбрать винтовые сваи", date: "15.03.2024", content: "Советы от наших инженеров..." }
+    ];
+    let requests = JSON.parse(localStorage.getItem('global_requests')) || [];
+    
+    let isAdminLoggedIn = false;
+    
+    function saveProducts() { localStorage.setItem('global_products', JSON.stringify(products)); }
+    function saveBlog() { localStorage.setItem('global_blog', JSON.stringify(blogPosts)); }
+    function saveRequests() { localStorage.setItem('global_requests', JSON.stringify(requests)); }
+    
+    function addProduct(name, diameter, length, price, icon) {
+        const newId = Date.now();
+        products.push({ id: newId, name, diameter, length, price, icon });
+        saveProducts();
+        renderAllProductLists();
+    }
+    function deleteProduct(id) { products = products.filter(p => p.id != id); saveProducts(); renderAllProductLists(); }
+    
+    function addPost(title, content) {
+        const newId = Date.now();
+        blogPosts.unshift({ id: newId, title, date: new Date().toLocaleDateString(), content });
+        saveBlog();
+        renderAllBlogLists();
+    }
+    function deletePost(id) { blogPosts = blogPosts.filter(p => p.id != id); saveBlog(); renderAllBlogLists(); }
+    
+    function deleteRequest(idx) { requests.splice(idx, 1); saveRequests(); renderAdminTables(); }
+    
+    function addRequest(name, phone, service) {
+        requests.unshift({ date: new Date().toLocaleString(), name, phone, service });
+        saveRequests();
+        alert(`✅ Заявка отправлена! Менеджер свяжется с вами.`);
+        renderAdminTables();
+    }
+    
+    function renderProducts(containerId, limit = null) {
+        const container = document.getElementById(containerId);
+        if(!container) return;
+        let items = products;
+        if(limit) items = products.slice(0, limit);
+        container.innerHTML = items.map(p => `<div class="product-card"><div class="product-img">${p.icon}</div><div class="product-info"><h3>${p.name}</h3><div>🔘 ${p.diameter} | 📏 ${p.length}</div><div class="product-price">${p.price}</div><button class="btn btn-primary" onclick="openCalc('${p.name}')">Заказать</button></div></div>`).join('');
+    }
+    
+    function renderBlog() {
+        const container = document.getElementById('blogGrid');
+        if(!container) return;
+        container.innerHTML = blogPosts.map(p => `<div class="product-card"><div class="product-img">📄</div><div class="product-info"><h3>${p.title}</h3><div style="color:var(--text-muted); font-size:12px">${p.date}</div><p>${p.content.substring(0, 100)}...</p><button class="btn btn-outline" style="margin-top:15px" onclick="alert('${p.content.replace(/'/g, "\\'")}')">Читать →</button></div></div>`).join('');
+    }
+    
+    function renderAllProductLists() {
+        renderProducts('homeProductsGrid', 3);
+        renderProducts('screwpilesGrid');
+        renderAdminTables();
+    }
+    
+    function renderAdminTables() {
+        const productsTbody = document.getElementById('productsTableBody');
+        if(productsTbody) productsTbody.innerHTML = products.map(p => `<tr><td>${p.name}</td><td>${p.diameter}</td><td>${p.length}</td><td>${p.price}</td><td><button class="delete-btn" onclick="deleteProduct(${p.id})">Удалить</button></td></tr>`).join('');
+        
+        const blogTbody = document.getElementById('blogTableBody');
+        if(blogTbody) blogTbody.innerHTML = blogPosts.map(p => `<tr><td>${p.date}</td><td>${p.title}</td><td><button class="delete-btn" onclick="deletePost(${p.id})">Удалить</button></td></tr>`).join('');
+        
+        const requestsTbody = document.getElementById('requestsTableBody');
+        if(requestsTbody) requestsTbody.innerHTML = requests.map((r, i) => `<tr><td>${r.date}</td><td>${r.name}</td><td>${r.phone}</td><td>${r.service}</td><td><button class="delete-btn" onclick="deleteRequest(${i})">Удалить</button></td></tr>`).join('');
+    }
+    
+    function renderAllBlogLists() { renderBlog(); renderAdminTables(); }
+    
+    function openCalc(product = "") { document.getElementById('calcModal').classList.add('active'); }
+    function closeModals() { document.querySelectorAll('.modal').forEach(m => m.classList.remove('active')); }
+    
+    function showPage(pageId) {
+        if(pageId === 'admin' && !localStorage.getItem('global_admin') && !isAdminLoggedIn) {
+            const pwd = prompt("Введите пароль администратора:");
+            if(pwd === 'admin123') { localStorage.setItem('global_admin','true'); isAdminLoggedIn=true; }
+            else { alert("Неверный пароль"); return; }
+        }
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(`${pageId}Page`).classList.add('active');
+        if(pageId === 'admin') renderAdminTables();
+        window.scrollTo(0,0);
+    }
+    
+    function logoutAdmin() { localStorage.removeItem('global_admin'); isAdminLoggedIn=false; alert('Вы вышли'); showPage('home'); }
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        setTimeout(() => document.getElementById('preloader')?.remove(), 500);
+        renderAllProductLists();
+        renderAllBlogLists();
+        
+        document.querySelectorAll('[data-page]').forEach(link => link.addEventListener('click', (e) => { e.preventDefault(); showPage(link.dataset.page); }));
+        document.getElementById('heroCalcBtn')?.addEventListener('click', () => openCalc());
+        document.getElementById('headerCalcBtn')?.addEventListener('click', () => openCalc());
+        document.querySelectorAll('.modal-close').forEach(btn => btn.addEventListener('click', closeModals));
+        
+        const mainForm = document.getElementById('mainForm');
+        const mainConsent = document.getElementById('formConsent');
+        const mainSubmit = document.getElementById('formSubmitBtn');
+        if(mainConsent) mainConsent.addEventListener('change', () => { if(mainSubmit) mainSubmit.disabled = !mainConsent.checked; });
+        if(mainForm) mainForm.addEventListener('submit', (e) => { e.preventDefault(); addRequest(document.getElementById('formName').value, document.getElementById('formPhone').value, document.getElementById('formService').value); mainForm.reset(); if(mainSubmit) mainSubmit.disabled = true; });
+        
+        const calcForm = document.getElementById('calcForm');
+        const calcConsent = document.getElementById('calcConsent');
+        const calcSubmit = document.getElementById('calcSubmitBtn');
+        if(calcConsent) calcConsent.addEventListener('change', () => { if(calcSubmit) calcSubmit.disabled = !calcConsent.checked; });
+        if(calcForm) calcForm.addEventListener('submit', (e) => { e.preventDefault(); addRequest(document.getElementById('calcName').value, document.getElementById('calcPhone').value, 'Расчёт стоимости', 'Расчёт'); closeModals(); calcForm.reset(); if(calcSubmit) calcSubmit.disabled = true; });
+        
+        const addProductForm = document.getElementById('addProductForm');
+        if(addProductForm) addProductForm.addEventListener('submit', (e) => { e.preventDefault(); addProduct(document.getElementById('prodName').value, document.getElementById('prodDiameter').value, document.getElementById('prodLength').value, document.getElementById('prodPrice').value, document.getElementById('prodIcon').value); addProductForm.reset(); });
+        
+        const addPostForm = document.getElementById('addPostForm');
+        if(addPostForm) addPostForm.addEventListener('submit', (e) => { e.preventDefault(); addPost(document.getElementById('postTitle').value, document.getElementById('postContent').value); addPostForm.reset(); });
+        
+        document.getElementById('logoutAdminBtn')?.addEventListener('click', logoutAdmin);
+        
+        const burger = document.getElementById('burgerBtn'); const nav = document.getElementById('nav');
+        burger?.addEventListener('click', () => nav.classList.toggle('active'));
+        
+        showPage('home');
+    });
+    
+    window.deleteProduct = deleteProduct;
+    window.deletePost = deletePost;
+    window.deleteRequest = deleteRequest;
+    window.openCalc = openCalc;
+</script>
+</body>
+</html>
